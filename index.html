@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saja General Hospital | ሣጃ ጀነራል ሆስፒታል</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #007bff;
+            --accent-color: #28a745;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .amharic {
+            font-family: 'Noto Sans Ethiopic', sans-serif;
+        }
+        
+        /* Header Styles */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 123, 255, 0.8)), url('HOSPITAL_ENTRANCE_IMAGE_URL_HERE'); /* REPLACE WITH YOUR IMAGE URL */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Services Section */
+        .service-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Board & Admin Sections */
+        .board-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .board-member.chairperson .member-photo {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 5px solid var(--primary-color);
+        }
+        
+        .admin-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .admin-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 5px solid var(--accent-color);
+        }
+        
+        /* LLMP Section */
+        .llmp-section {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .founder-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        /* Service Thumbnails */
+        .service-thumbnail {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            height: 250px;
+        }
+        
+        .service-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-thumbnail:hover img {
+            transform: scale(1.1);
+        }
+        
+        .service-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .founder-photo {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-hospital-alt me-2"></i>Saja General Hospital<br>
+                <span class="amharic" style="font-size: 1rem;">ሣጃ ጀነራል ሆስፒታል</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#board">Board</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#llmp">LLMP</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="#appointment">Book Appointment</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Saja General Hospital</h1>
+            <p class="amharic">ሣጃ ጀነራል ሆስፒታል</p>
+            <h3>"Serving with excellence and compassion"</h3>
+            <p>Established in 2017 | Upgraded to General Hospital in October 2025</p>
+            <div class="mt-4">
+                <a href="#appointment" class="btn btn-light btn-lg me-3">Book an Appointment</a>
+                <a href="#services" class="btn btn-outline-light btn-lg">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="display-5 fw-bold">About Saja General Hospital</h2>
+                    <p>Saja General Hospital was established in 2017 with a vision to provide exceptional healthcare services to our community. In October 2025, we were upgraded to a General Hospital, expanding our capacity and services to better serve our patients.</p>
+                    <p>Our mission is to deliver high-quality medical care with excellence and compassion, ensuring every patient receives personalized attention and the best possible treatment outcomes.</p>
+                </div>
+                <div class="col-md-6">
+                    <!-- REPLACE WITH BIRDS EYE VIEW IMAGE -->
+                    <img src="BIRDS_EYE_VIEW_IMAGE_URL_HERE" alt="Saja General Hospital Bird's Eye View" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Our Medical Services</h2>
+                <p class="lead">Comprehensive healthcare services for all your medical needs</p>
+            </div>
+            
+            <div class="row">
+                <!-- Emergency Services -->
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH ED IMAGE -->
+                        <img src="ED_IMAGE_URL_HERE" alt="Emergency Department">
+                        <div class="service-overlay">
+                            <h4>ED - Adult Emergency Department</h4>
+                            <p class="amharic">ድንገተኛ ህክምና</p>
+                            <p>24/7 emergency care for adults with state-of-the-art facilities and experienced medical staff.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH ETAT IMAGE -->
+                        <img src="ETAT_IMAGE_URL_HERE" alt="Emergency Triage, Assessment and Treatment">
+                        <div class="service-overlay">
+                            <h4>ETAT - Emergency Triage, Assessment and Treatment</h4>
+                            <p class="amharic">የህፃናት ድንገተኛ ህክምና</p>
+                            <p>Specialized emergency care for children with rapid assessment and treatment protocols.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wards -->
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH MEDICAL WARD IMAGE -->
+                        <img src="MEDICAL_WARD_IMAGE_URL_HERE" alt="Medical Ward">
+                        <div class="service-overlay">
+                            <h4>Medical Ward</h4>
+                            <p class="amharic">የአዋቂ ተኝቶ ህክምና ክፍል</p>
+                            <p>Comprehensive inpatient care for adults with various medical conditions requiring hospitalization.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH PEDIATRICS WARD IMAGE -->
+                        <img src="PEDIATRICS_WARD_IMAGE_URL_HERE" alt="Pediatrics Ward">
+                        <div class="service-overlay">
+                            <h4>Pediatrics Ward</h4>
+                            <p class="amharic">የህፃናት ተኝቶ ህክምና ክፍል</p>
+                            <p>Specialized care for children in a child-friendly environment with pediatric specialists.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH SURGICAL WARD IMAGE -->
+                        <img src="SURGICAL_WARD_IMAGE_URL_HERE" alt="Surgical Ward">
+                        <div class="service-overlay">
+                            <h4>Surgical Ward</h4>
+                            <p class="amharic">የቀዶ ጥገና ህክምና ክፍል</p>
+                            <p>Post-operative care for surgical patients with modern monitoring equipment and skilled nursing staff.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="service-thumbnail">
+                        <!-- REPLACE WITH ICU IMAGE -->
+                        <img src="ICU_IMAGE_URL_HERE" alt="ICU">
+                        <div class="service-overlay">
+                            <h4>ICU - Intensive Care Unit</h4>
+                            <p class="amharic">የፅኑ ሕሙማን ህክምና ክፍል</p>
+                            <p>Critical care for patients with life-threatening conditions using advanced life support systems.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Continue adding all other services following the same pattern -->
+                <!-- NICU, OBGYN Ward, OPD, ORs, Clinics -->
+                
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#contact" class="btn btn-primary">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governing Board Section -->
+    <section id="board" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Hospital Governing Board</h2>
+                <p class="lead">Our dedicated board members guiding the hospital's vision</p>
+            </div>
+            
+            <div class="row">
+                <!-- Chairperson -->
+                <div class="col-md-4 mx-auto">
+                    <div class="board-member chairperson">
+                        <!-- REPLACE WITH CHAIRPERSON PHOTO -->
+                        <img src="CHAIRPERSON_PHOTO_URL_HERE" alt="Board Chairperson" class="member-photo">
+                        <h4>Board Chairperson Name</h4>
+                        <p class="text-muted">Chairperson</p>
+                        <p>Brief description of the chairperson's role and background.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Other Board Members (4 members) -->
+                <div class="col-md-3">
+                    <div class="board-member">
+                        <!-- REPLACE WITH BOARD MEMBER 1 PHOTO -->
+                        <img src="BOARD_MEMBER_1_PHOTO_URL_HERE" alt="Board Member 1" class="member-photo">
+                        <h4>Board Member 1 Name</h4>
+                        <p class="text-muted">Board Member</p>
+                        <p>Brief description of board member's role and background.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="board-member">
+                        <!-- REPLACE WITH BOARD MEMBER 2 PHOTO -->
+                        <img src="BOARD_MEMBER_2_PHOTO_URL_HERE" alt="Board Member 2" class="member-photo">
+                        <h4>Board Member 2 Name</h4>
+                        <p class="text-muted">Board Member</p>
+                        <p>Brief description of board member's role and background.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="board-member">
+                        <!-- REPLACE WITH BOARD MEMBER 3 PHOTO -->
+                        <img src="BOARD_MEMBER_3_PHOTO_URL_HERE" alt="Board Member 3" class="member-photo">
+                        <h4>Board Member 3 Name</h4>
+                        <p class="text-muted">Board Member</p>
+                        <p>Brief description of board member's role and background.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="board-member">
+                        <!-- REPLACE WITH BOARD MEMBER 4 PHOTO -->
+                        <img src="BOARD_MEMBER_4_PHOTO_URL_HERE" alt="Board Member 4" class="member-photo">
+                        <h4>Board Member 4 Name</h4>
+                        <p class="text-muted">Board Member</p>
+                        <p>Brief description of board member's role and background.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Administrators Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Hospital Administrators</h2>
+                <p class="lead">Our leadership team managing hospital operations</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="admin-member">
+                        <!-- REPLACE WITH CEO PHOTO -->
+                        <img src="CEO_PHOTO_URL_HERE" alt="CEO" class="admin-photo">
+                        <h4>CEO Name</h4>
+                        <p class="text-muted">Chief Executive Officer</p>
+                        <p>One line description about the CEO and their role.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="admin-member">
+                        <!-- REPLACE WITH CCO PHOTO -->
+                        <img src="CCO_PHOTO_URL_HERE" alt="CCO" class="admin-photo">
+                        <h4>CCO Name</h4>
+                        <p class="text-muted">Chief Clinical Officer</p>
+                        <p>One line description about the CCO and their role.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="admin-member">
+                        <!-- REPLACE WITH HR PHOTO -->
+                        <img src="HR_PHOTO_URL_HERE" alt="HR Director" class="admin-photo">
+                        <h4>HR Director Name</h4>
+                        <p class="text-muted">Human Resources Director</p>
+                        <p>One line description about the HR Director and their role.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LLMP Section -->
+    <section id="llmp" class="llmp-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="display-5 fw-bold">Hospital-based Longevity & Lifestyle Medicine Program (LLMP)</h2>
+                    <p class="lead">Also known as "Center for Healthy Aging & Lifestyle Medicine"</p>
+                    
+                    <h4>Program Components:</h4>
+                    <ul>
+                        <li><strong>Personalized Preventive Care:</strong> Tailored health plans based on individual risk factors and genetics.</li>
+                        <li><strong>Community & Patient Education:</strong> Workshops and resources for healthy living and disease prevention.</li>
+                        <li><strong>Lifestyle-Based Disease Reversal:</strong> Evidence-based approaches to reverse chronic conditions through lifestyle changes.</li>
+                    </ul>
+                    
+                    <p>Our LLMP program focuses on holistic health approaches that address the root causes of chronic diseases and promote healthy aging through personalized lifestyle interventions.</p>
+                </div>
+                
+                <div class="col-md-6">
+                    <!-- REPLACE WITH FOUNDER PHOTO -->
+                    <img src="LLMP_FOUNDER_PHOTO_URL_HERE" alt="LLMP Program Founder" class="founder-photo">
+                    <p class="text-center mt-3"><strong>Dr. [Founder's Name]</strong><br>Program Founder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="display-6 fw-bold">Book an Appointment</h2>
+                    <p class="lead">Schedule your visit with our specialists today. We're here to help you with your healthcare needs.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="#" class="btn btn-light btn-lg">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4><i class="fas fa-hospital-alt me-2"></i>Saja General Hospital</h4>
+                    <p class="amharic">ሣጃ ጀነራል ሆስፒታል</p>
+                    <p>"Serving with excellence and compassion"</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#services">Services</a>
+                        <a href="#board">Board</a>
+                        <a href="#llmp">LLMP</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5>Our Services</h5>
+                    <div class="footer-links">
+                        <a href="#">Emergency Department</a>
+                        <a href="#">Medical Ward</a>
+                        <a href="#">Surgical Services</a>
+                        <a href="#">Pediatrics</a>
+                        <a href="#">LLMP Program</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Hospital Address, City, Ethiopia</p>
+                    <p><i class="fas fa-phone me-2"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@sajahospital.com</p>
+                    <p><i class="fas fa-clock me-2"></i> Open 24/7</p>
+                </div>
+            </div>
+            
+            <hr class="mt-4 mb-3">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Saja General Hospital. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3">Privacy Policy</a>
+                    <a href="#" class="text-light">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
